@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentino's 2026 Bracket — Duke 🏆 National Champions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0a0c10;
+      --bg2:       #111520;
+      --bg3:       #171d2e;
+      --card:      #1a2035;
+      --card-h:    #1f2945;
+      --border:    #2a3352;
+      --border-h:  #3d5080;
+      --gold:      #f5c518;
+      --gold2:     #e0a800;
+      --blue:      #3b82f6;
+      --blue2:     #2563eb;
+      --win:       #22c55e;
+      --win-bg:    rgba(34,197,94,.12);
+      --lose:      #64748b;
+      --upset:     #ef4444;
+      --upset-bg:  rgba(239,68,68,.15);
+      --text:      #e2e8f0;
+      --text2:     #94a3b8;
+      --text3:     #64748b;
+      --radius:    8px;
+      --shadow:    0 4px 24px rgba(0,0,0,.5);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0d1220 0%, #111c38 50%, #0a0f1e 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 24px 20px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 32px rgba(0,0,0,.7);
+    }
+    header .byline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      line-height: 1.1;
+    }
+    header h1 span { color: var(--gold); }
+    .champion-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(245,197,24,.15), rgba(245,197,24,.25), rgba(245,197,24,.15));
+      border: 1px solid var(--gold2);
+      border-radius: 50px;
+      padding: 6px 20px;
+      margin-top: 10px;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(13px, 2.5vw, 18px);
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .trophy { font-size: 1.3em; }
+
+    /* ── BRACKET WRAPPER ── */
+    .bracket-page { padding: 24px 12px 60px; }
+    .bracket-page h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* ── REGION GRID ── */
+    .regions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1600px;
+      margin: 0 auto 32px;
+    }
+    @media (max-width: 900px) {
+      .regions-grid { grid-template-columns: 1fr; }
+    }
+
+    .region {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .region-header {
+      padding: 10px 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .region-header .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .region-east   .region-header { background: linear-gradient(90deg,#1a0a3a,#0a0c10); color: #a78bfa; }
+    .region-east   .region-header .dot { background: #a78bfa; }
+    .region-west   .region-header { background: linear-gradient(90deg,#1a2a0a,#0a0c10); color: #86efac; }
+    .region-west   .region-header .dot { background: #86efac; }
+    .region-south  .region-header { background: linear-gradient(90deg,#1a0a0a,#0a0c10); color: #fca5a5; }
+    .region-south  .region-header .dot { background: #fca5a5; }
+    .region-mid    .region-header { background: linear-gradient(90deg,#0a1a2a,#0a0c10); color: #7dd3fc; }
+    .region-mid    .region-header .dot { background: #7dd3fc; }
+    .region-winner {
+      padding: 8px 16px;
+      background: var(--win-bg);
+      border-top: 1px solid rgba(34,197,94,.2);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--win);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* ── ROUNDS LAYOUT ── */
+    .rounds {
+      display: flex;
+      gap: 0;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .round-col {
+      flex: 1;
+      min-width: 130px;
+      display: flex;
+      flex-direction: column;
+    }
+    .round-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text3);
+      text-align: center;
+      padding: 0 4px 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .round-games {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-around;
+    }
+
+    /* ── MATCHUP CARD ── */
+    .matchup {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color .2s, transform .15s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .matchup:hover {
+      border-color: var(--border-h);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.5);
+    }
+    .matchup:hover .matchup-inner { background: var(--card-h); }
+    .matchup.upset-game { border-color: rgba(239,68,68,.4); }
+    .matchup.upset-game::before {
+      content: 'UPSET';
+      position: absolute;
+      top: 0; right: 0;
+      background: var(--upset);
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 5px;
+      border-radius: 0 var(--radius) 0 4px;
+      z-index: 1;
+    }
+    .matchup-inner { padding: 6px 8px; }
+    .team-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      border-radius: 4px;
+      transition: background .15s;
+    }
+    .seed {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text3);
+      width: 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .team-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .team-row.winner .team-name {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .team-row.winner {
+      background: rgba(255,255,255,.05);
+    }
+    .win-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--win);
+      flex-shrink: 0;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2px 0; }
+
+    /* ── FINAL FOUR / CHAMPIONSHIP ── */
+    .finals-section {
+      max-width: 900px;
+      margin: 0 auto 32px;
+    }
+    .finals-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .finals-grid { grid-template-columns: 1fr; }
+    }
+    .finals-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .finals-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text3);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .championship-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .vs-badge {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text3);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .champ-card {
+      background: linear-gradient(135deg, #1a1500, #252000, #1a1500);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(245,197,24,.2);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .champ-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 60px rgba(245,197,24,.35);
+    }
+    .champ-card .champ-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin-bottom: 6px;
+    }
+    .champ-card .champ-team {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(18px, 4vw, 28px);
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .champ-card .champ-trophy { font-size: 28px; margin-bottom: 4px; }
+    .champ-card .champ-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      color: var(--gold2);
+      letter-spacing: 1px;
+    }
+
+    .ff-matchup {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, transform .15s;
+    }
+    .ff-matchup:hover {
+      border-color: var(--border-h);
+      transform: translateY(-1px);
+    }
+    .ff-header {
+      background: linear-gradient(90deg, #1a1500, #0a0c10);
+      padding: 5px 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      border-bottom: 1px solid rgba(245,197,24,.2);
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border-h);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,.8);
+      transform: translateY(20px) scale(.97);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+      opacity: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .modal-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--bg2);
+      z-index: 2;
+    }
+    .modal-title-group { flex: 1; }
+    .modal-round {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 4px;
+    }
+    .modal-matchup-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .modal-close {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s, color .15s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--upset); color: #fff; border-color: var(--upset); }
+    .modal-body { padding: 16px 20px 20px; }
+
+    /* teams inside modal */
+    .modal-teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-team {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .modal-team.is-winner {
+      border-color: var(--win);
+      background: var(--win-bg);
+    }
+    .modal-team.is-upset-winner {
+      border-color: var(--upset);
+      background: var(--upset-bg);
+    }
+    .modal-seed {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text3);
+      margin-bottom: 4px;
+    }
+    .modal-tname {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(14px, 2.5vw, 18px);
+      font-weight: 700;
+      color: var(--text2);
+    }
+    .modal-team.is-winner .modal-tname { color: #fff; }
+    .modal-team.is-upset-winner .modal-tname { color: #fca5a5; }
+    .modal-winner-badge {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 5px;
+    }
+    .modal-team.is-winner .modal-winner-badge { color: var(--win); }
+    .modal-team.is-upset-winner .modal-winner-badge { color: var(--upset); }
+    .modal-vs {
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text3);
+      text-align: center;
+    }
+
+    /* stats grid */
+    .modal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 3px;
+    }
+    .stat-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* factors */
+    .modal-section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+    .factors-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .factors-list li {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px;
+      color: var(--text2);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.4;
+    }
+    .factors-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+    }
+    .modal-analysis {
+      background: var(--bg3);
+      border-left: 3px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text2);
+    }
+    .upset-banner {
+      background: var(--upset-bg);
+      border: 1px solid rgba(239,68,68,.3);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--upset);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .champ-modal-banner {
+      background: linear-gradient(90deg, rgba(245,197,24,.15), rgba(245,197,24,.08));
+      border: 1px solid rgba(245,197,24,.3);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* scrollbar */
+    .modal::-webkit-scrollbar { width: 5px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      color: var(--text3);
+      letter-spacing: 1px;
+    }
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="byline">Valentino's 2026 Bracket</div>
+  <h1>2026 NCAA <span>March Madness</span> Bracket</h1>
+  <div class="champion-banner">
+    <span class="trophy">🏆</span>
+    NATIONAL CHAMPION PICK: <strong>DUKE BLUE DEVILS</strong>
+    <span class="trophy">🏆</span>
+  </div>
+</header>
+
+<!-- BRACKET -->
+<div class="bracket-page">
+
+  <!-- REGIONS -->
+  <h2>Regional Brackets</h2>
+  <div class="regions-grid" id="regionsGrid"></div>
+
+  <!-- FINAL FOUR + CHAMPIONSHIP -->
+  <h2>Final Four &amp; Championship</h2>
+  <div class="finals-section">
+    <div class="finals-grid">
+      <!-- LEFT FF -->
+      <div class="finals-col">
+        <div class="finals-label">Final Four — Semifinal 1</div>
+        <div class="ff-matchup" id="ff1Card">
+          <div class="ff-header">🏟 National Semifinal · Indianapolis</div>
+          <div class="matchup-inner">
+            <div class="team-row">
+              <span class="seed">1</span>
+              <span class="team-name">Duke</span>
+            </div>
+            <hr class="divider"/>
+            <div class="team-row winner">
+              <span class="seed">3</span>
+              <span class="team-name">Arizona</span>
+              <span class="win-dot"></span>
+            </div>
+          </div>
+        </div>
+        <!-- fix: Duke wins FF1 -->
+        <div id="ff1CardFixed" style="display:none"></div>
+      </div>
+
+      <!-- CENTER CHAMPIONSHIP -->
+      <div class="championship-center">
+        <div class="champ-card" id="champCard">
+          <div class="champ-trophy">🏆</div>
+          <div class="champ-label">2026 National Champion</div>
+          <div class="champ-team">DUKE</div>
+          <div class="champ-sub">Blue Devils · 6x NCAA Champs</div>
+        </div>
+      </div>
+
+      <!-- RIGHT FF -->
+      <div class="finals-col">
+        <div class="finals-label">Final Four — Semifinal 2</div>
+        <div class="ff-matchup" id="ff2Card">
+          <div class="ff-header">🏟 National Semifinal · Indianapolis</div>
+          <div class="matchup-inner">
+            <div class="team-row winner">
+              <span class="seed">1</span>
+              <span class="team-name">Michigan</span>
+              <span class="win-dot"></span>
+            </div>
+            <hr class="divider"/>
+            <div class="team-row">
+              <span class="seed">2</span>
+              <span class="team-name">Houston</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NATIONAL CHAMPIONSHIP ROW -->
+    <div style="margin-top:16px; max-width:420px; margin-left:auto; margin-right:auto;">
+      <div class="finals-label">National Championship Game</div>
+      <div class="ff-matchup" id="ncgCard">
+        <div class="ff-header">🏆 National Championship · Indianapolis</div>
+        <div class="matchup-inner">
+          <div class="team-row winner">
+            <span class="seed">1</span>
+            <span class="team-name">Duke</span>
+            <span class="win-dot"></span>
+          </div>
+          <hr class="divider"/>
+          <div class="team-row">
+            <span class="seed">1</span>
+            <span class="team-name">Michigan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-round" id="mRound"></div>
+        <div class="modal-matchup-title" id="mTitle"></div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <div>Valentino's 2026 NCAA March Madness Bracket · All picks pre-filled · Click any game for analysis</div>
+  <div style="margin-top:6px;">Champion Pick: <span>Duke Blue Devils 🏆</span></div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+const REGIONS = [
+  {
+    id: 'east', name: 'East Region', cls: 'region-east',
+    winner: 'Duke', winnerSeed: 1,
+    rounds: [
+      {
+        name: 'Round of 64', games: [
+          { t1:'Duke',t1s:1, t2:'Siena',t2s:16, winner:'Duke', upset:false,
+            kenpom:'#1 vs #185', bpi:'#1 vs NR', odds:'Duke -5000', spread:'Duke -28.5',
+            factors:['1-seeds are 158-2 vs 16-seeds all time','Duke AdjEM +38.4 (3rd highest in KenPom history)','Boozer 22.7ppg/10.2rpg/57% FG/41% 3PT','Duke +10.9 rebounding margin'],
+            analysis:'Since 1985, 1-seeds are 158-2 against 16-seeds. Duke\'s +38.4 AdjEM is the 3rd highest in KenPom history. Cameron Boozer\'s complete two-way game makes him the tournament\'s most complete player. A completely one-sided game from tip.' },
+          { t1:'Ohio State',t1s:8, t2:'TCU',t2s:9, winner:'Ohio State', upset:false,
+            kenpom:'#26 vs #43', bpi:'#24 vs #40', odds:'Ohio State -140', spread:'OSU -2.5',
+            factors:['9-seeds lead all-time 8-9 series 83-77','Ohio State #17 offensive efficiency','Big Ten schedule advantage','David Punch (TCU) 14.2ppg/2.1bpg'],
+            analysis:'The 8-9 matchup is historically a coin flip — 9-seeds actually lead 83-77 all time. Ohio State\'s KenPom edge (#26 vs #43) and Big Ten battle-testing (wins over Michigan, Purdue, Nebraska) provide the deciding experience advantage in a tight game.' },
+          { t1:'St. Johns',t1s:5, t2:'Northern Iowa',t2s:12, winner:'St. Johns', upset:false,
+            kenpom:'#12 vs #71', bpi:'#14 vs #65', odds:'St. Johns -220', spread:'St. Johns -5.5',
+            factors:['12-seed upset rate ~35% — watch list','Northern Iowa #24 KenPom defense (Cinderella profile)','St. Johns Big East Tournament champions, beat UConn 72-52','Rick Pitino Hall of Fame March preparation'],
+            analysis:'Northern Iowa fits every Cinderella archetype — MVC champion, veteran roster, top-25 defense. But St. John\'s just won the Big East Tournament, beating UConn 72-52. Pitino\'s March mastery is the deciding factor. Moderate upset risk.' },
+          { t1:'Kansas',t1s:4, t2:'Cal Baptist',t2s:13, winner:'Kansas', upset:false,
+            kenpom:'#21 vs #155', bpi:'#20 vs #140', odds:'Kansas -1400', spread:'Kansas -18.5',
+            factors:['Cal Baptist first-ever NCAA Tournament appearance','Bill Self 58-24 career tournament record','Flory Bidunga Big 12 DPOY','4-13 upset rate 20.6%'],
+            analysis:'Cal Baptist has zero tournament experience — a massive gap. Bill Self\'s 58-24 record and Bidunga\'s rim protection dominate a program making its debut. The 20.6% upset rate isn\'t worth picking here.' },
+          { t1:'Louisville',t1s:6, t2:'South Florida',t2s:11, winner:'South Florida', upset:true,
+            kenpom:'Louisville #9* vs South Florida #38', bpi:'#11* vs #36', odds:'South Florida -105', spread:'PICK EM',
+            factors:['INJURY ALERT — Mikel Brown Jr. (18.2ppg) missed entire ACC Tournament with back injury','Without Brown, Louisville drops to ~#42 Torvik','11-seeds have upset 6-seeds EVERY year since 2005 (20-year streak)','South Florida 25-8 AAC champions'],
+            analysis:'This upset is entirely injury-driven. Louisville\'s Mikel Brown Jr. skipped the entire ACC Tournament with a back injury. Without him, their Torvik ranking plummets. South Florida (25-8, AAC champions) enters as the statistically stronger active team. The 20-year 11-6 upset streak is the decisive statistical factor.' },
+          { t1:'Michigan State',t1s:3, t2:'N. Dakota St',t2s:14, winner:'Michigan State', upset:false,
+            kenpom:'#13 vs #145', bpi:'#15 vs #130', odds:'MSU -2500', spread:'MSU -22.5',
+            factors:['Tom Izzo 59-26 career / 8 Final Fours','Jeremy Fears Jr. recorded 17pts + 17ast in single game','MSU #13 adjusted defense','Fears near 30ppg in recent stretch'],
+            analysis:'Izzo\'s tournament pedigree (59-26, 8 Final Fours) is a force multiplier. Jeremy Fears Jr. has been electric — including a historic 17-point, 17-assist game. The Spartans\' defense will suffocate Summit League competition.' },
+          { t1:'UCLA',t1s:7, t2:'UCF',t2s:10, winner:'UCLA', upset:false,
+            kenpom:'#27 vs #54', bpi:'#28 vs #52', odds:'UCLA -185', spread:'UCLA -4',
+            factors:['10-seeds upset 7-seeds 38.8% historically','KenPom gap #27 vs #54 is wide','UCF among last four byes','Big Ten schedule built more resilience'],
+            analysis:'The 7-10 historically produces 38.8% upsets but UCLA\'s KenPom edge is too wide. UCF barely made the field and the Bruins\' Big Ten experience — wins over Michigan State, Wisconsin, Ohio State — provides clear advantages.' },
+          { t1:'UConn',t1s:2, t2:'Furman',t2s:15, winner:'UConn', upset:false,
+            kenpom:'#11 vs #165', bpi:'#12 vs #150', odds:'UConn -3500', spread:'UConn -26',
+            factors:['2-15 upset rate 6.9%','Alex Karaban 4-year player / 2x national champion','Tarris Reed Jr. elite interior athlete','UConn #11 defense'],
+            analysis:'Dan Hurley\'s UConn features Alex Karaban — a senior with two national championships — and Tarris Reed Jr. The 6.9% upset rate provides essentially no basis to pick Furman. Championship experience dominant.' },
+        ]
+      },
+      {
+        name: 'Round of 32', games: [
+          { t1:'Duke',t1s:1, t2:'Ohio State',t2s:8, winner:'Duke', upset:false,
+            kenpom:'#1 vs #26', bpi:'#1 vs #24', odds:'Duke -450', spread:'Duke -9.5',
+            factors:['Boozer 22.7ppg/10.2rpg/4.1apg on elite efficiency','Maliq Brown best defensive BPM in Bart Torvik history (8.8)','Duke 561 deflections on season','AdjEM gap Duke +38.4 vs OSU +22.1'],
+            analysis:'Boozer\'s dominance overwhelms Ohio State\'s frontcourt. Maliq Brown\'s historic defensive impact (best defensive BPM in Torvik history, ACC Defensive POY) creates turnovers that fuel transition. The AdjEM gap is among the largest in any second-round matchup.' },
+          { t1:'Kansas',t1s:4, t2:'St. Johns',t2s:5, winner:'Kansas', upset:false,
+            kenpom:'#21 vs #12', bpi:'#20 vs #14', odds:'Kansas -145', spread:'Kansas -2.5',
+            factors:['St. Johns only 3-5 Quad 1 record','Bill Self 58-24 tournament record','Bidunga shot-blocking disrupts interior','Kansas #10 adjusted defense'],
+            analysis:'St. John\'s momentum is real but their 3-5 Quad 1 record raises questions. Self\'s 58-24 record and Bidunga\'s shot-blocking neutralize St. John\'s size advantage. Kansas\'s defensive pedigree wins a tight game.' },
+          { t1:'Michigan State',t1s:3, t2:'South Florida',t2s:11, winner:'Michigan State', upset:false,
+            kenpom:'#13 vs #38', bpi:'#15 vs #36', odds:'MSU -380', spread:'MSU -7.5',
+            factors:['Izzo March 59-26 career','Physical MSU frontcourt Carr/Kohler/Cooper','South Florida Cinderella run ends against higher tier','MSU #13 defense vs AAC competition'],
+            analysis:'South Florida\'s magical upset run ends here. Izzo\'s systematic preparation and the Spartans\' physical frontcourt impose their will. Jeremy Fears Jr.\'s playmaking gives MSU an offensive dimension South Florida cannot match.' },
+          { t1:'UCLA',t1s:7, t2:'UConn',t2s:2, winner:'UConn', upset:false,
+            kenpom:'#27 vs #11', bpi:'#28 vs #12', odds:'UConn -290', spread:'UConn -6',
+            factors:['UConn #11 defense vs UCLA inconsistent offense','Tarris Reed Jr. interior dominance','UConn 10+ deep rotation creates fatigue','2x championship pedigree'],
+            analysis:'UConn\'s championship experience and depth (10+ rotation) overwhelm UCLA\'s inconsistent offense. Reed Jr.\'s interior presence gives UConn the paint from tip. Hurley\'s structured system beats a team still adjusting to Big Ten basketball.' },
+        ]
+      },
+      {
+        name: 'Sweet 16', games: [
+          { t1:'Duke',t1s:1, t2:'Kansas',t2s:4, winner:'Duke', upset:false,
+            kenpom:'#1 vs #21', bpi:'#1 vs #20', odds:'Duke -380', spread:'Duke -7.5',
+            factors:['Boozer 26pts/15reb/5ast vs UNC to close regular season','Bidunga vs Boozer best individual matchup in tournament','Peterson inconsistency concerns (left game mid-contest Feb)','Duke #2 defense vs Kansas #10'],
+            analysis:'Bidunga challenges Boozer at the rim in the tournament\'s best individual battle, but Duke\'s overall profile (#1 vs #21) is decisive. Boozer rises in marquee moments — 26/15/5 to close regular season. Peterson\'s inconsistency contrasts with Boozer\'s relentless consistency.' },
+          { t1:'Michigan State',t1s:3, t2:'UConn',t2s:2, winner:'UConn', upset:false,
+            kenpom:'#13 vs #11', bpi:'#15 vs #12', odds:'UConn -155', spread:'UConn -3',
+            factors:['Two Hall of Fame coaches Hurley vs Izzo','UConn 10+ rotation vs MSU 7-man core fatigue factor','Karaban 4 consecutive deep tournament runs','UConn #11 defense neutralizes Fears Jr.'],
+            analysis:'Hurley vs Izzo — two elite coaches in the Sweet 16. UConn\'s rotation depth matters when Michigan State\'s 7-man core fatigues. Karaban\'s four consecutive deep runs provide steadiness. UConn\'s depth wins in the final minutes.' },
+        ]
+      },
+      {
+        name: 'Elite Eight', games: [
+          { t1:'Duke',t1s:1, t2:'UConn',t2s:2, winner:'Duke', upset:false,
+            kenpom:'#1 vs #11', bpi:'#1 vs #12', odds:'Duke -280', spread:'Duke -5.5',
+            factors:['Duke 62.9ppg allowed (#2 adjusted defense)','Evans 40% from three critical spacing','Maliq Brown ACC DPOY historically elite BPM','Talent gap decisive when this wide'],
+            analysis:'Duke\'s defense (#2 nationally, 62.9 ppg allowed) stifles UConn\'s offense. Boozer vs Reed Jr. is the marquee battle but Duke\'s supporting cast (Evans 40% from three, Brown\'s deflections) provides more weapons. Duke advances to the Final Four.' },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'west', name: 'West Region', cls: 'region-west',
+    winner: 'Arizona', winnerSeed: 1,
+    rounds: [
+      {
+        name: 'Round of 64', games: [
+          { t1:'Arizona',t1s:1, t2:'LIU',t2s:16, winner:'Arizona', upset:false,
+            kenpom:'#3 vs #195', bpi:'#3 vs #185', odds:'Arizona -5000', spread:'Arizona -32',
+            factors:['Arizona 7 players averaging 9+ ppg unprecedented depth','Big 12 regular season AND tournament champions','12 wins over ranked opponents (AP record)','Jaden Bradley Big 12 POY 13.3ppg/4.5apg/38.2% 3PT'],
+            analysis:'Arizona\'s depth is historically unprecedented — seven players at 9+ ppg. They won both the Big 12 regular season and tournament (beating Houston 79-74). LIU has no answer for this level of balanced scoring.' },
+          { t1:'Villanova',t1s:8, t2:'Utah State',t2s:9, winner:'Utah State', upset:true,
+            kenpom:'#33* vs #30', bpi:'#35* vs #32', odds:'Utah State -115', spread:'PICK EM',
+            factors:['INJURY ALERT — Matthew Hodge (Villanova) torn ACL season-ending','Utah State 28-6 MWC champions KenPom #30 vs Villanova #33','8-9 already a coin flip — injury makes this confident','Utah State momentum from conference tournament run'],
+            analysis:'Matthew Hodge\'s torn ACL drops Villanova from legitimate 8-seed to vulnerable. Utah State (28-6, Mountain West champions) enters as the statistically stronger team. A near-even matchup tilted decisively by injury.' },
+          { t1:'Wisconsin',t1s:5, t2:'High Point',t2s:12, winner:'Wisconsin', upset:false,
+            kenpom:'#22 vs #92', bpi:'#24 vs #88', odds:'Wisconsin -280', spread:'Wisconsin -7',
+            factors:['John Blackwell 26.0ppg Big Ten Tournament','Nick Boyd program-record 38pts vs Illinois','High Point 30-4 but KenPom #92 Big South SOS weak','Historical 12-5 upset rate ~35% mild watch list'],
+            analysis:'High Point\'s 30-4 record masks a weak Big South schedule (KenPom #92). Wisconsin\'s dynamic backcourt — Blackwell and Boyd — provide two legitimate offensive weapons. The 35% upset rate makes this watchable but not pickable.' },
+          { t1:'Arkansas',t1s:4, t2:'Hawaii',t2s:13, winner:'Arkansas', upset:false,
+            kenpom:'#16 vs #130', bpi:'#18 vs #125', odds:'Arkansas -1800', spread:'Arkansas -21',
+            factors:['Darius Acuff Jr. 37/24/30pts in 3 SEC Tournament games','30pts + 11ast in SEC Championship (first ever in SEC Tournament history)','SEC POY AND Freshman of Year','First Arkansas SEC title since 2000'],
+            analysis:'Acuff Jr. is the hottest player in college basketball. Three games in the SEC Tournament: 37, 24, and 30 points — including 30 points and 11 assists in the final, the first 30+/10+ performance in SEC Tournament history. Hawaii has no answer.' },
+          { t1:'BYU',t1s:6, t2:'NC State',t2s:11, winner:'BYU', upset:false,
+            kenpom:'#28 vs #34', bpi:'#30 vs #35', odds:'BYU -175', spread:'BYU -3.5',
+            factors:['AJ Dybantsa 25.3ppg NCAA leading scorer','Dybantsa 40pts Big 12 Tournament (breaks Kevin Durant freshman record)','BYU missing Richie Saunders + others (depth concern)','NC State First Four survivor'],
+            analysis:'Dybantsa is an unstoppable individual force — the NCAA leading scorer who broke Durant\'s Big 12 freshman record. Despite BYU\'s injury depth, his brilliance is sufficient against a depleted NC State. The concern: can the depleted bench hold up in later rounds?' },
+          { t1:'Gonzaga',t1s:3, t2:'Kennesaw St',t2s:14, winner:'Gonzaga', upset:false,
+            kenpom:'#19 vs #170', bpi:'#20 vs #160', odds:'Gonzaga -3000', spread:'Gonzaga -25',
+            factors:['Mark Few 44-25 all-time tournament record','Graham Ike 19.7ppg elite interior scorer','Mario Saint-Supery 45.9% 3PT / 98-39 A/TO ratio','Key question: can Braden Huff (knee) return?'],
+            analysis:'Few\'s 44-25 record and Gonzaga\'s 30-3 overall mark dominate. Ike and Saint-Supery form one of the tournament\'s most skilled interior-guard combinations. The real question is Huff\'s knee for later rounds — irrelevant against Kennesaw State.' },
+          { t1:'Miami FL',t1s:7, t2:'Missouri',t2s:10, winner:'Miami FL', upset:false,
+            kenpom:'#31 vs #52', bpi:'#33 vs #54', odds:'Miami FL -165', spread:'Miami -3',
+            factors:['10-7 upset rate 38.8% watch list','Malik Reneau 19.0ppg ACC Transfer of Year','Miami KenPom #31 vs Missouri #52','ACC schedule built tournament resilience'],
+            analysis:'Historically 38.8% upset rate makes this watchable, but Miami\'s KenPom edge and Reneau\'s breakout season tip it to the Hurricanes. Miami\'s ACC schedule — Duke, UNC, Louisville — built resilience Missouri\'s inconsistent SEC run cannot match.' },
+          { t1:'Purdue',t1s:2, t2:'Queens',t2s:15, winner:'Purdue', upset:false,
+            kenpom:'#8 vs #195', bpi:'#9 vs #185', odds:'Purdue -5000', spread:'Purdue -31',
+            factors:['Purdue won Big Ten Tournament as 7-seed (historic run)','Braden Smith 1 assist from Bobby Hurley all-time NCAA assists record','Kaufman-Renn + Cluff devastating pick-and-roll','Purdue #2 offense AdjO 130.5'],
+            analysis:'Purdue enters on massive momentum — Big Ten Tournament champions as a 7-seed, with Smith posting 14pts/11ast in the final. Smith is one assist from Hurley\'s all-time record. The Boilermakers\' #2 offense dominates Queens.' },
+        ]
+      },
+      {
+        name: 'Round of 32', games: [
+          { t1:'Arizona',t1s:1, t2:'Utah State',t2s:9, winner:'Arizona', upset:false,
+            kenpom:'#3 vs #30', bpi:'#3 vs #32', odds:'Arizona -420', spread:'Arizona -8.5',
+            factors:['7 players at 9+ppg — Utah State cannot key on one scorer','Tobe Awaka 250lb interior presence','Arizona 12 ranked wins vs MWC level','Depth grinds mid-majors over 40 minutes'],
+            analysis:'Arizona\'s depth specifically dismantles mid-major opponents. With seven players at 9+, Utah State cannot key on any scorer. Awaka and Peat batter the Aggies inside. Utah State\'s Cinderella run ends against the deepest team in the tournament.' },
+          { t1:'Arkansas',t1s:4, t2:'Wisconsin',t2s:5, winner:'Arkansas', upset:false,
+            kenpom:'#16 vs #22', bpi:'#18 vs #24', odds:'Arkansas -185', spread:'Arkansas -3.5',
+            factors:['Acuff 30.3ppg average across 3 SEC Tournament games','Trevon Brazile 16pts/9reb/2 threes/2 blocks in SEC final','Wisconsin #51 defense vs Acuff burst','SEC Tournament momentum factor'],
+            analysis:'Acuff vs Blackwell/Boyd is an explosive guard battle. Arkansas\'s SEC Tournament momentum and Acuff\'s 30.3ppg average overwhelm Wisconsin\'s #51 defense. Brazile is the closer — 16 points, 9 rebounds, 2 clutch threes in the championship. Arkansas rolls.' },
+          { t1:'BYU',t1s:6, t2:'Gonzaga',t2s:3, winner:'Gonzaga', upset:false,
+            kenpom:'#28 vs #19', bpi:'#30 vs #20', odds:'Gonzaga -220', spread:'Gonzaga -4.5',
+            factors:['Few schemes specifically to limit Dybantsa efficiency','Gonzaga #9 defense vs depleted BYU cast','Few 44-25 record preparation advantage','BYU missing Saunders + others — depth gap critical'],
+            analysis:'Does Dybantsa carry a depleted roster against Gonzaga\'s depth and Few\'s preparation? No. Few will scheme Dybantsa into inefficient shots while exploiting BYU\'s depleted bench. Gonzaga\'s #9 defense and coaching edge win when the roster depth gap is this wide.' },
+          { t1:'Miami FL',t1s:7, t2:'Purdue',t2s:2, winner:'Purdue', upset:false,
+            kenpom:'#31 vs #8', bpi:'#33 vs #9', odds:'Purdue -340', spread:'Purdue -7',
+            factors:['Purdue #2 offense AdjO 130.5 vs Miami defense','Smith approaching Hurley all-time record','4 wins in 4 days in BTT — peaking','Kaufman-Renn dominant throughout BTT run'],
+            analysis:'Smith\'s pick-and-roll artistry with Kaufman-Renn creates advantages Miami cannot solve. Purdue\'s Big Ten Tournament momentum — four wins in four days as a 7-seed — demonstrates a team peaking at the right time. Miami lacks the defensive infrastructure to stop Purdue\'s systematic offense.' },
+        ]
+      },
+      {
+        name: 'Sweet 16', games: [
+          { t1:'Arizona',t1s:1, t2:'Arkansas',t2s:4, winner:'Arizona', upset:false,
+            kenpom:'#3 vs #16', bpi:'#3 vs #18', odds:'Arizona -280', spread:'Arizona -5.5',
+            factors:['Arizona #3 defense THE differentiator','Acuff potentially fatigued (3 intense games in 3 days)','12 ranked wins vs 3-game burst','Arizona depth allows multiple defenders on Acuff'],
+            analysis:'Two elite offenses, but Arizona\'s #3 defense decides it. Arkansas enters with incredible momentum but potential fatigue — three games in three days with Acuff carrying huge minutes. Arizona\'s depth allows different defenders on Acuff while maintaining offensive balance.' },
+          { t1:'Gonzaga',t1s:3, t2:'Purdue',t2s:2, winner:'Purdue', upset:false,
+            kenpom:'#19 vs #8', bpi:'#20 vs #9', odds:'Purdue -185', spread:'Purdue -3.5',
+            factors:['Purdue #2 offense vs Gonzaga #9 defense — marquee clash','Gonzaga potentially without Huff (knee) loses interior protection','Big Ten gauntlet vs WCC schedule resilience differential','Gonzaga defense #36 structural weakness'],
+            analysis:'Purdue\'s #2 offense vs Gonzaga\'s #9 defense is the marquee battle. The edge: Gonzaga\'s potential absence of Huff removes their best interior defender, and Purdue\'s Big Ten gauntlet built resilience the WCC schedule cannot replicate.' },
+        ]
+      },
+      {
+        name: 'Elite Eight', games: [
+          { t1:'Arizona',t1s:1, t2:'Purdue',t2s:2, winner:'Arizona', upset:false,
+            kenpom:'#3 vs #8', bpi:'#3 vs #9', odds:'Arizona -220', spread:'Arizona -4',
+            factors:['Arizona #5 offense AND #3 defense vs Purdue #2 offense but only #36 defense','Awaka + Peat physical frontcourt dominates glass','Bradley proved he wins under pressure (beat Houston 79-74 in Big 12 final)','Arizona #3 defense exploits Purdue #36 defense critical mismatch'],
+            analysis:'Arizona\'s complete profile wins. #5 offense AND #3 defense versus Purdue\'s brilliant offense but mediocre defense (#36) is the decisive mismatch. Bradley\'s poise in the Big 12 Championship (beat Houston 79-74) proves he performs under pressure. Arizona advances to the Final Four.' },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'south', name: 'South Region', cls: 'region-south',
+    winner: 'Houston', winnerSeed: 2,
+    rounds: [
+      {
+        name: 'Round of 64', games: [
+          { t1:'Florida',t1s:1, t2:'Lehigh',t2s:16, winner:'Florida', upset:false,
+            kenpom:'#6 vs #180', bpi:'#7 vs #175', odds:'Florida -5000', spread:'Florida -30',
+            factors:['Florida 2025 defending national champions','Interior trio Haugh + Condon + 7\'1" Handlogten','Florida #6 adjusted defense','Todd Golden system overwhelming for any 16-seed'],
+            analysis:'Florida is the defending national champion with a historically imposing 7\'1" Handlogten-led frontcourt. The 1-16 upset rate of 1.25% makes this a certainty. Lehigh\'s competition level leaves them completely unprepared for Florida\'s size.' },
+          { t1:'Iowa',t1s:9, t2:'Clemson',t2s:8, winner:'Iowa', upset:false,
+            kenpom:'#25 vs #36', bpi:'#27 vs #38', odds:'Iowa -160', spread:'Iowa -3',
+            factors:['Iowa KenPom #25 vs Clemson #36','Iowa balanced profile Off #31 / Def #31','Clemson elite defense #20 but anemic offense #71','Bennett Stirtz hot shooting efficiency'],
+            analysis:'Iowa\'s KenPom edge (#25 vs #36) and balanced profile beat Clemson\'s elite-defense-but-no-offense formula. Clemson\'s inability to score efficiently hands Iowa possessions. Stirtz\'s shooting efficiency and Iowa\'s disciplined offense are better tournament basketball.' },
+          { t1:'Vanderbilt',t1s:5, t2:'McNeese',t2s:12, winner:'Vanderbilt', upset:false,
+            kenpom:'#18 vs #75', bpi:'#19 vs #72', odds:'Vanderbilt -240', spread:'Vanderbilt -5.5',
+            factors:['McNeese 28-5 / 10-game win streak / Southland 3-peat champions','McNeese beat Clemson 69-67 in 2025 tournament','12-5 upset rate ~35%','Vanderbilt SEC Tournament champs — blew out Florida 91-74; Tyler Tanner 20pts/8ast in SEC final'],
+            analysis:'Tournament\'s most dangerous 12-5 matchup. McNeese fits every Cinderella archetype and has tournament pedigree. But Vanderbilt is the SEC Tournament champion on a hot streak — Tyler Tanner, Washington, Duke Miles providing elite perimeter shooting. Vanderbilt wins, but this is the bracket\'s most dangerous pick.' },
+          { t1:'Nebraska',t1s:4, t2:'Troy',t2s:13, winner:'Nebraska', upset:false,
+            kenpom:'#14 vs #165', bpi:'#16 vs #155', odds:'Nebraska -2500', spread:'Nebraska -22',
+            factors:['Nebraska seeking FIRST-EVER NCAA Tournament win','Fred Hoiberg #7 adjusted defense','Pryce Sandfort 17.9ppg / 40% from three','Historic program drought ends here'],
+            analysis:'Nebraska seeks their first-ever tournament win — one of basketball\'s most compelling narratives. Hoiberg\'s defense (KenPom #7) is legitimate and Sandfort provides scoring punch. Troy is KenPom #165. The historic drought ends here.' },
+          { t1:'North Carolina',t1s:6, t2:'VCU',t2s:11, winner:'VCU', upset:true,
+            kenpom:'#24* vs #42', bpi:'#26* vs #44', odds:'VCU -120', spread:'VCU -1',
+            factors:['INJURY ALERT — Caleb Wilson (UNC) season-ending thumb injury — projected top-4 NBA pick averaging ~19ppg','Without Wilson UNC drops from Final Four contender to vulnerable 6-seed','VCU 27-7 A-10 champions 2011 Final Four Cinderella DNA','11-6 upset occurred EVERY year since 2005 (20-year streak)'],
+            analysis:'VCU\'s upset driven entirely by UNC\'s devastating injury to Caleb Wilson (top-4 NBA pick, season-ending thumb). Without their best player, UNC drops to a vulnerable 6-seed. VCU (27-7, A-10 champions) carries 2011 Final Four cultural DNA. The 20-year 11-6 streak is the pick.' },
+          { t1:'Illinois',t1s:3, t2:'Penn',t2s:14, winner:'Illinois', upset:false,
+            kenpom:'#15 vs #145', bpi:'#17 vs #140', odds:'Illinois -2800', spread:'Illinois -24',
+            factors:['Keaton Wagler 17.9ppg Big Ten Freshman of Year','Wagler 46pts at Purdue single-game','Illinois #1 adjusted offensive efficiency','Penn TJ Power 44pts in Ivy final — talent gap still enormous'],
+            analysis:'Wagler\'s historic freshman season (17.9ppg, 46 at Purdue, Big Ten FOTY) makes Illinois too explosive for any 14-seed. Penn\'s TJ Power is a legitimate talent but the Ivy-to-Big-Ten competition jump is immense. Illinois\'s #1 offensive efficiency dominates.' },
+          { t1:'Saint Marys',t1s:7, t2:'Texas A&M',t2s:10, winner:'Saint Marys', upset:false,
+            kenpom:'#32 vs #48', bpi:'#34 vs #50', odds:'Saint Marys -175', spread:'Saint Marys -3.5',
+            factors:['Saint Marys 27-5 / 17-0 at home','Saint Marys #19 KenPom defense elite for a 7-seed','Texas A&M inconsistent throughout SEC play','Gaels deliberate system limits opponent possessions'],
+            analysis:'Saint Mary\'s #19 defense and deliberate half-court system neutralize Texas A&M\'s boom-or-bust offense. The Gaels\' 27-5 record and identity — holding opponents under 60 multiple times — wins this style battle comfortably.' },
+          { t1:'Houston',t1s:2, t2:'Idaho',t2s:15, winner:'Houston', upset:false,
+            kenpom:'#5 vs #200', bpi:'#4 vs #195', odds:'Houston -5000', spread:'Houston -33',
+            factors:['Idaho first tournament since 1990 — wonderful story','Houston #5 defense / #4 BPI','Kelvin Sampson back-to-back #1 seeds / 2025 title game runner-up','Flemings 16.5ppg + Cenac Jr. 5-star lottery projection'],
+            analysis:'Idaho makes their first tournament since 1990 — a wonderful story that ends in a 35-point loss. Sampson\'s Houston lost last year\'s championship to Florida 65-63. Flemings and Cenac Jr. form an elite duo. Houston\'s defense held opponents to 0.9 ppp in Big 12 play.' },
+        ]
+      },
+      {
+        name: 'Round of 32', games: [
+          { t1:'Florida',t1s:1, t2:'Iowa',t2s:9, winner:'Florida', upset:false,
+            kenpom:'#6 vs #25', bpi:'#7 vs #27', odds:'Florida -320', spread:'Florida -6.5',
+            factors:['Florida #6 defense vs Iowa offense','Haugh + Condon + Handlogten +15 rebound margin vs Vanderbilt','Championship experience = adjustments under pressure','Iowa #31 offense faces biggest test'],
+            analysis:'Florida\'s defense (KenPom #6) and overwhelming rebounding (+15 margin, 20 offensive rebounds vs Vanderbilt) smother Iowa. Haugh and Condon control the paint, forcing Iowa perimeter shots. Championship experience means Golden arrives fully prepared.' },
+          { t1:'Vanderbilt',t1s:5, t2:'Nebraska',t2s:4, winner:'Vanderbilt', upset:false,
+            kenpom:'#18 vs #14', bpi:'#19 vs #16', odds:'Vanderbilt -175', spread:'Vanderbilt -3',
+            factors:['Vanderbilt elite perimeter shooting Tanner/Washington/Miles/Nickel','Nebraska #7 defense but not vs this shooting volume','SEC Tournament champs vs first-ever-tourney-win team','Momentum question post-historic win'],
+            analysis:'Vanderbilt\'s elite perimeter shooters create spacing Nebraska\'s defense (#7) hasn\'t faced with this volume. Nebraska\'s first-ever win was the story of round one; Vanderbilt\'s talent and momentum make this the endpoint of that story.' },
+          { t1:'VCU',t1s:11, t2:'Illinois',t2s:3, winner:'Illinois', upset:false,
+            kenpom:'#42 vs #15', bpi:'#44 vs #17', odds:'Illinois -310', spread:'Illinois -6',
+            factors:['Wagler rises in big moments — 28pts at #5 Nebraska / 34 vs Wisconsin / 46 at Purdue','Illinois #1 offense vs VCU zone','VCU Cinderella ends here — talent gap too wide','Wagler 17.9ppg on elite efficiency all season'],
+            analysis:'VCU\'s run fueled by UNC\'s injury ends against genuinely elite competition. Wagler rises in the biggest moments — 28 at Nebraska, 34 vs Wisconsin, 46 at Purdue. Illinois\'s #1 adjusted offense provides multiple options VCU\'s zone cannot contain.' },
+          { t1:'Saint Marys',t1s:7, t2:'Houston',t2s:2, winner:'Houston', upset:false,
+            kenpom:'#32 vs #5', bpi:'#34 vs #4', odds:'Houston -480', spread:'Houston -9.5',
+            factors:['Houston #5 defense 0.9ppp in Big 12 play','Flemings + Cenac offensive firepower','Saint Marys deliberate pace plays INTO Houston defensive hands','Houston #4 BPI entering tournament'],
+            analysis:'Houston\'s suffocating defense creates a nightmare for Saint Mary\'s deliberate offense. The Cougars\' 0.9 ppp in Big 12 play is even more potent against WCC competition. Flemings and Cenac provide firepower Saint Mary\'s cannot match. Sets up the marquee Elite Eight clash.' },
+        ]
+      },
+      {
+        name: 'Sweet 16', games: [
+          { t1:'Florida',t1s:1, t2:'Vanderbilt',t2s:5, winner:'Florida', upset:false,
+            kenpom:'#6 vs #18', bpi:'#7 vs #19', odds:'Florida -250', spread:'Florida -5',
+            factors:['Florida schemes specifically to contest Vandy shooters','Handlogten 7\'1" length disrupts perimeter attack','Championship experience enables bounce-back after SEC loss','Can Vanderbilt replicate anomalous 58% three-point shooting?'],
+            analysis:'Florida adjusts. Golden\'s staff schemes to contest Vanderbilt\'s shooters at the arc with Handlogten\'s length. Florida\'s rebounding advantage and 7\'1" interior presence overwhelm Vanderbilt when the threes stop falling at the 58% anomalous SEC Tournament rate. Championship experience is the Gators\' defining trait.' },
+          { t1:'Illinois',t1s:3, t2:'Houston',t2s:2, winner:'Houston', upset:false,
+            kenpom:'#15 vs #5', bpi:'#17 vs #4', odds:'Houston -230', spread:'Houston -4.5',
+            factors:['Houston #5 defense vs Illinois #1 offense — marquee statistical clash','Of 23 champions since 2002: 22 ranked top-25 in defensive efficiency','Illinois 4 overtime losses since February — late-game fragility documented','Sampson schemes to disrupt Wagler rhythm'],
+            analysis:'The Sweet 16\'s statistical headliner. Houston\'s #5 defense vs Illinois\'s #1 offense. The data favors defense in March — 22 of 23 champions ranked top-25 in defensive efficiency. Illinois\'s four overtime losses reveal late-game fragility Sampson will target specifically. Houston advances.' },
+        ]
+      },
+      {
+        name: 'Elite Eight', games: [
+          { t1:'Houston',t1s:2, t2:'Florida',t2s:1, winner:'Houston', upset:true,
+            kenpom:'#5 vs #6', bpi:'#4 vs #7', odds:'Houston -155', spread:'Houston -2.5',
+            factors:['2025 National Championship REMATCH — Houston lost 65-63','Elite Eight IN HOUSTON — near-home-court atmosphere','Florida 30.1% three-point shooting sub-#300 nationally — fatal vs Houston defense','Houston held opponents to 0.9ppp in Big 12 play'],
+            analysis:'The 2025 National Championship rematch, played in Houston. Geographic advantage is enormous — Sampson\'s program has a near-home crowd in the Elite Eight. Florida\'s catastrophic 30.1% three-point shooting gets exposed by Houston\'s perimeter defense. Houston lost last year\'s title game 65-63 — that revenge narrative combined with elite defense and home-court energy produces the bracket\'s biggest upset.' },
+        ]
+      },
+    ]
+  },
+  {
+    id: 'mid', name: 'Midwest Region', cls: 'region-mid',
+    winner: 'Michigan', winnerSeed: 1,
+    rounds: [
+      {
+        name: 'Round of 64', games: [
+          { t1:'Michigan',t1s:1, t2:'UMBC',t2s:16, winner:'Michigan', upset:false,
+            kenpom:'#2 vs #190', bpi:'#2 vs #185', odds:'Michigan -5000', spread:'Michigan -34',
+            factors:['Michigan #1 adjusted defense / #2 overall','Lendeborg only 2nd player in D-I history (with Larry Bird) 600pts/400reb/150ast','7\'3" Mara Big Ten DPOY 80 blocks','Michigan 31-3 / 19-1 Big Ten regular season'],
+            analysis:'Michigan is the tournament\'s defensive colossus — #1 KenPom defense, #2 overall. Lendeborg achieved what only Larry Bird accomplished before: 600+ points, 400+ rebounds, 150+ assists in a single season. Mara\'s 7\'3" frame makes the paint impenetrable. UMBC has no path.' },
+          { t1:'Georgia',t1s:8, t2:'Saint Louis',t2s:9, winner:'Saint Louis', upset:true,
+            kenpom:'#44 vs #33', bpi:'#46 vs #35', odds:'Saint Louis -135', spread:'Saint Louis -2',
+            factors:['Saint Louis KenPom #33 vs Georgia #44 — 9-seed is actually the better team','Saint Louis 28-5 A-10 champions top-10 three-point defense','Georgia KenPom #44 inconsistent and defense #80','9-seeds lead all-time 8-9 series 83-77'],
+            analysis:'Not every 9-8 upset is a true upset — Saint Louis (28-5, A-10 champs) is statistically the better team at KenPom #33 vs Georgia\'s #44. The Billikens\' top-10 three-point defense neutralizes Georgia\'s offense. Georgia\'s #80 KenPom defense makes this straightforward.' },
+          { t1:'Texas Tech',t1s:5, t2:'Akron',t2s:12, winner:'Akron', upset:true,
+            kenpom:'#20* vs #62', bpi:'#22* vs #60', odds:'Akron -110', spread:'PICK EM',
+            factors:['INJURY ALERT — JT Toppin (Texas Tech) torn ACL season-ending — had 41pts/15reb vs Arizona State','Without Toppin Tech drops far below KenPom #20 projection','Tavari Johnson (Akron) 20.2ppg/61.9% 2PT/37.6% 3PT/89.9% FT elite splits','Akron 29-5 MAC three-peat champions'],
+            analysis:'The bracket\'s boldest upset — most statistically justified. Texas Tech lost Toppin (torn ACL), who was video-game numbers (41pts/15reb). Without him, their ranking dramatically overstates current capability. Akron (29-5, MAC three-peat) counters with Johnson\'s elite splits and clutch gene from three straight title-game finishes. Akron\'s KenPom #62 is far higher than a typical 12-seed.' },
+          { t1:'Alabama',t1s:4, t2:'Hofstra',t2s:13, winner:'Alabama', upset:false,
+            kenpom:'#29 vs #160', bpi:'#31 vs #150', odds:'Alabama -2800', spread:'Alabama -23',
+            factors:['Alabama nation-leading 92.1ppg','12.8 three-point attempts per game 2nd nationally','Alabama defense #67 — weakness but not vs Hofstra','4-13 upset rate 20.6%'],
+            analysis:'Alabama\'s nation-leading 92.1 ppg overwhelms the CAA champions. Defensive inconsistency (#67) could keep it interesting but raw offensive firepower prevails against a program that hasn\'t faced this volume or speed.' },
+          { t1:'Tennessee',t1s:6, t2:'SMU',t2s:11, winner:'Tennessee', upset:false,
+            kenpom:'#15 vs #42', bpi:'#16 vs #44', odds:'Tennessee -320', spread:'Tennessee -6.5',
+            factors:['Tennessee KenPom #15 vs SMU #42','Rick Barnes 30-29 tournament record 30 appearances','Tennessee #15 adjusted defense','SMU First Four survivor'],
+            analysis:'Tennessee\'s KenPom #15 and elite defense (#15) are too much for SMU, who survived the First Four and enters depleted. Barnes\'s 30 tournament appearances provide preparation advantages. The Vols\' interior size creates problems SMU cannot solve.' },
+          { t1:'Virginia',t1s:3, t2:'Wright State',t2s:14, winner:'Virginia', upset:false,
+            kenpom:'#23 vs #150', bpi:'#25 vs #145', odds:'Virginia -3500', spread:'Virginia -26',
+            factors:['Ryan Odom remarkable first year 29-5 rebuilt entirely via transfer portal','Portal class includes Thomas / Hall / White / Tillis','Faster-paced more versatile than Bennett Virginia — same defensive identity','Onyenso elite shot-blocking'],
+            analysis:'Odom\'s first year at Virginia (29-5) continues impressively. Rebuilt through the portal into a faster, more versatile program while maintaining Bennett\'s defensive identity. Onyenso\'s shot-blocking anchors the interior. Wright State has no path. Virginia\'s renaissance continues.' },
+          { t1:'Kentucky',t1s:7, t2:'Santa Clara',t2s:10, winner:'Santa Clara', upset:true,
+            kenpom:'#28* vs #35', bpi:'#30* vs #36', odds:'Santa Clara -115', spread:'Santa Clara -1',
+            factors:['INJURY ALERT — Jaland Lowe (shoulder season-ending) + Kam Williams (broken foot) + Quaintance (knee)','Kentucky 21-13 one of worst recent program records','Mark Pope 0-2 tournament record both losses to 11-seeds','Santa Clara 26-8 KenPom #35 actually better than depleted Kentucky'],
+            analysis:'Kentucky is a walking injury report — Lowe (season-ending), Williams (questionable broken foot), Quaintance (knee). At 21-13, one of the program\'s worst seasons in memory. Pope\'s 0-2 tournament record offers no reassurance. Santa Clara (26-8, KenPom #35) is the statistically stronger team right now. 38.8% 10-7 upset rate combined with injury crisis = confident pick.' },
+          { t1:'Iowa State',t1s:2, t2:'Tennessee State',t2s:15, winner:'Iowa State', upset:false,
+            kenpom:'#6 vs #185', bpi:'#8 vs #180', odds:'Iowa State -5000', spread:'Iowa State -32',
+            factors:['Milan Momcilovic 114 made threes (Iowa State single-season record)','Momcilovic 50%+ from three at 6\'8" — historically rare','Iowa State #4 adjusted defense','Tamin Lipsey elite defensive excellence'],
+            analysis:'Momcilovic shattered Iowa State\'s single-season three-point record (114 makes) at an extraordinary 50%+ from three at 6\'8" — a combination no 15-seed can handle. Iowa State\'s #4 defense and Lipsey\'s excellence make this comfortable. The real test begins in the Sweet 16 against Michigan\'s #1 defense.' },
+        ]
+      },
+      {
+        name: 'Round of 32', games: [
+          { t1:'Michigan',t1s:1, t2:'Saint Louis',t2s:9, winner:'Michigan', upset:false,
+            kenpom:'#2 vs #33', bpi:'#2 vs #35', odds:'Michigan -620', spread:'Michigan -12',
+            factors:['Michigan #1 defense vs Saint Louis #23 offense','Lendeborg versatility 14.4ppg/7.0rpg/3.3apg','Mara 7\'3" challenges every interior possession','Cadeau recorded 14 assists in single game this season'],
+            analysis:'Michigan\'s #1 defense neutralizes Saint Louis\'s offense. Lendeborg\'s versatility creates mismatches the Billikens cannot solve. Mara contests every interior shot. Cadeau\'s playmaking manages possessions efficiently. Saint Louis\'s legitimate Cinderella run ends against the tournament\'s best defensive unit.' },
+          { t1:'Akron',t1s:12, t2:'Alabama',t2s:4, winner:'Alabama', upset:false,
+            kenpom:'#62 vs #29', bpi:'#60 vs #31', odds:'Alabama -275', spread:'Alabama -5.5',
+            factors:['Alabama 92.1ppg vs Akron 71.2ppg — pace decisive','Tavari Johnson legitimate high-major talent but SEC pace unsustainable 40 mins','Alabama defense #67 — Akron WILL score','Cinderella run ends vs SEC firepower'],
+            analysis:'Akron\'s magical run after upsetting Texas Tech ends against Alabama\'s firepower. Johnson will have his moments — he\'s a legitimate high-major talent — but Alabama\'s 92.1ppg and 12.8 threes create a pace mid-major opponents cannot sustain. Alabama\'s raw talent prevails while the #67 defense keeps it closer than expected.' },
+          { t1:'Tennessee',t1s:6, t2:'Virginia',t2s:3, winner:'Virginia', upset:false,
+            kenpom:'#15 vs #23', bpi:'#16 vs #25', odds:'Virginia -165', spread:'Virginia -3',
+            factors:['Two elite defensive teams — lowest-scoring 2nd round game likely','Virginia #16 defense holds Tennessee #37 offense critical gap','Odom portal roster more offensive weapons than Tennessee','Thomas + White scoring versatility Tennessee lacks'],
+            analysis:'Two elite defensive teams produce a grinder. Virginia\'s #16 defense holds Tennessee\'s #37 offense in check. Malik Thomas and Jacari White provide scoring versatility that Tennessee\'s one-dimensional formula (elite defense, limited offense #37) cannot match. Virginia wins ugly.' },
+          { t1:'Santa Clara',t1s:10, t2:'Iowa State',t2s:2, winner:'Iowa State', upset:false,
+            kenpom:'#35 vs #6', bpi:'#36 vs #8', odds:'Iowa State -480', spread:'Iowa State -9.5',
+            factors:['Momcilovic 50%+ at 6\'8" — WCC defense never saw this','Iowa State #4 defense vs Santa Clara WCC offense','Lipsey pressure disrupts Santa Clara guards','Kentucky upset vs depleted team — Iowa State categorically different'],
+            analysis:'Iowa State\'s #4 defense shuts down Santa Clara\'s WCC offense. Momcilovic creates early separation — at 6\'8" shooting 50%+ from deep, no WCC guard can contest his release point. Santa Clara proved legitimacy against depleted Kentucky; Iowa State is a categorically different test.' },
+        ]
+      },
+      {
+        name: 'Sweet 16', games: [
+          { t1:'Michigan',t1s:1, t2:'Alabama',t2s:4, winner:'Michigan', upset:false,
+            kenpom:'#2 vs #29', bpi:'#2 vs #31', odds:'Michigan -380', spread:'Michigan -7',
+            factors:['Michigan #1 defense vs Alabama #3 offense marquee clash','Alabama 35.5 three-point attempts per game most in nation — NO champion ever attempted this many','Mara 7\'3" contests perimeter AND rim simultaneously','Alabama defense #67 vs Michigan offense #8 both significant'],
+            analysis:'The tournament\'s most compelling stylistic clash — Michigan\'s #1 defense vs Alabama\'s #3 offense. Alabama lives and dies by the three (35.5 attempts per game, most ever). Critical stat: no national champion has ever attempted threes at this volume. Michigan\'s #1 defense and Mara\'s 7\'3" frame specifically neutralize this formula. Alabama\'s #67 defense cannot stop Michigan\'s #8 offense.' },
+          { t1:'Virginia',t1s:3, t2:'Iowa State',t2s:2, winner:'Iowa State', upset:false,
+            kenpom:'#23 vs #6', bpi:'#25 vs #8', odds:'Iowa State -270', spread:'Iowa State -5',
+            factors:['Momcilovic 6\'8" at 50%+ three — Virginia nightmare matchup','Iowa State #4 defense matches Virginia intensity','Offensive ceiling gap Momcilovic vs Virginia formula','Virginia 7 losses vs Iowa State 5 losses consistency gap'],
+            analysis:'Momcilovic presents a matchup nightmare Virginia\'s defense hasn\'t encountered. At 6\'8" shooting 50%+, he shoots over smaller defenders and creates spacing for teammates. Iowa State\'s own #4 defense matches Virginia\'s intensity — the Cyclones\' offensive ceiling through Momcilovic\'s historic efficiency creates the critical gap.' },
+        ]
+      },
+      {
+        name: 'Elite Eight', games: [
+          { t1:'Michigan',t1s:1, t2:'Iowa State',t2s:2, winner:'Michigan', upset:false,
+            kenpom:'#2 vs #6', bpi:'#2 vs #8', odds:'Michigan -185', spread:'Michigan -3.5',
+            factors:['Michigan #2 vs Iowa State #6 closest Elite Eight matchup statistically','Lendeborg 600/400/150 season Larry Bird comparison statistical not hyperbolic','Mara 7\'3" vs Momcilovic shooting off screens key schematic battle','Michigan 19-1 Big Ten vs Iowa State 7 losses consistency differential'],
+            analysis:'Region\'s two best defensive teams produce a classic. Michigan\'s KenPom #2 vs Iowa State\'s #6 is razor-thin, but Lendeborg\'s historic versatility — the Larry Bird comparison is statistical, not hyperbolic — gives Michigan an offensive weapon Iowa State cannot replicate. Mara\'s 7\'3" frame disrupts Iowa State\'s interior game. Michigan\'s Big Ten dominance (19-1) demonstrates consistency Iowa State\'s 7-loss record cannot match.' },
+        ]
+      },
+    ]
+  }
+];
+
+const FINAL_FOUR = [
+  { t1:'Duke',t1s:1,t1r:'East', t2:'Arizona',t2s:1,t2r:'West', winner:'Duke', upset:false,
+    kenpom:'#1 vs #3', bpi:'#1 vs #3', odds:'Duke -190', spread:'Duke -3.5',
+    factors:['Both teams 32-2 entering Final Four','Boozer best player in tournament vs Arizona 7-player depth','Duke #2 defense vs Arizona #3 — elite both sides','Boozer 41% 3PT at 6\'9" creates unguardable spacing'],
+    analysis:'Both arrive 32-2. Arizona\'s 7-player depth vs Boozer\'s 22.7/10.2/4.1 creates the tournament\'s best strategic matchup. The decisive factor: Cameron Boozer is the best player in this tournament, and transcendent individual talent tips tight games against deep teams. Duke\'s defense (#2 vs Arizona\'s #3) is marginally better. Boozer\'s 41% from three at 6\'9" means Arizona cannot pack the paint. Maliq Brown\'s deflections disrupt Bradley\'s orchestration.' },
+  { t1:'Michigan',t1s:1,t1r:'Midwest', t2:'Houston',t2s:2,t2r:'South', winner:'Michigan', upset:false,
+    kenpom:'#2 vs #5', bpi:'#2 vs #4', odds:'Michigan -165', spread:'Michigan -3',
+    factors:['Michigan KenPom #2 vs Houston #5','Lendeborg 600/400/150 no individual Houston answer','Houston loses geographic advantage (near-home in South regional, neutral in Indy)','Michigan 19-1 Big Ten vs Houston Big 12 gauntlet'],
+    analysis:'Michigan\'s KenPom #2 vs Houston\'s #5 on a neutral court. Lendeborg\'s historic stat line provides an offensive dimension Houston cannot replicate. Mara contests every interior shot. Michigan\'s Big Ten schedule (19-1) built a resilience Houston\'s Big 12 gauntlet matches but doesn\'t exceed. Houston loses the geographic advantage they had in the South Regional. Michigan advances.' },
+];
+
+const CHAMPIONSHIP = {
+  t1:'Duke',t1s:1,t1r:'East', t2:'Michigan',t2s:1,t2r:'Midwest', winner:'Duke', upset:false,
+  kenpom:'#1 vs #2', bpi:'#1 vs #2', odds:'Duke -175', spread:'Duke -3',
+  factors:['Duke #1 simultaneously in KenPom / NET / ESPN BPI / Bart Torvik T-Rank unprecedented convergence','AdjEM +38-40 3rd highest in KenPom history since 1997','17-2 Quad 1 record best in nation','Of 23 KenPom-era champions 22 ranked top-25 in BOTH offense AND defense','Boozer 22.7ppg/10.2rpg/57% FG/41% 3PT historic efficiency'],
+  analysis:'Duke wins the national championship. The case is overwhelming: #1 simultaneously in KenPom, NET, ESPN BPI, and Bart Torvik T-Rank — a convergence seen only once before (2012 Kentucky). Their AdjEM of +38-40 is the 3rd highest in KenPom history since 1997. Of 23 champions in the KenPom era, 22 ranked top-25 in both offensive AND defensive efficiency — Duke sits at Off #4 and Def #2. Their 17-2 Quad 1 record is the best in the country. Cameron Boozer\'s complete game cannot be consistently stopped by Michigan\'s excellent but not perfect defense. Duke wins their 6th national championship. Boozer is the Most Outstanding Player.'
+};
+
+// ═══════════════════════════════════════════════════
+// RENDER REGIONS
+// ═══════════════════════════════════════════════════
+function buildMatchupCard(game, region, roundName) {
+  const isUpset = game.upset;
+  const div = document.createElement('div');
+  div.className = 'matchup' + (isUpset ? ' upset-game' : '');
+  div.innerHTML = `
+    <div class="matchup-inner">
+      <div class="team-row ${game.winner === game.t1 ? 'winner' : ''}">
+        <span class="seed">${game.t1s}</span>
+        <span class="team-name">${game.t1}</span>
+        ${game.winner === game.t1 ? '<span class="win-dot"></span>' : ''}
+      </div>
+      <hr class="divider"/>
+      <div class="team-row ${game.winner === game.t2 ? 'winner' : ''}">
+        <span class="seed">${game.t2s}</span>
+        <span class="team-name">${game.t2}</span>
+        ${game.winner === game.t2 ? '<span class="win-dot"></span>' : ''}
+      </div>
+    </div>`;
+  div.addEventListener('click', () => openModal(game, region, roundName));
+  return div;
+}
+
+function renderRegions() {
+  const grid = document.getElementById('regionsGrid');
+  REGIONS.forEach(region => {
+    const reg = document.createElement('div');
+    reg.className = `region ${region.cls}`;
+
+    const hdr = document.createElement('div');
+    hdr.className = 'region-header';
+    hdr.innerHTML = `<span class="dot"></span>${region.name}`;
+    reg.appendChild(hdr);
+
+    const rounds = document.createElement('div');
+    rounds.className = 'rounds';
+
+    region.rounds.forEach(round => {
+      const col = document.createElement('div');
+      col.className = 'round-col';
+      const lbl = document.createElement('div');
+      lbl.className = 'round-label';
+      lbl.textContent = round.name.replace('Round of ','R').replace('Elite Eight','E8').replace('Sweet 16','S16');
+      col.appendChild(lbl);
+      const games = document.createElement('div');
+      games.className = 'round-games';
+      round.games.forEach(g => games.appendChild(buildMatchupCard(g, region.name, round.name)));
+      col.appendChild(games);
+      rounds.appendChild(col);
+    });
+
+    reg.appendChild(rounds);
+
+    const winBanner = document.createElement('div');
+    winBanner.className = 'region-winner';
+    winBanner.textContent = `✓ Region Winner: (${region.winnerSeed}) ${region.winner}`;
+    reg.appendChild(winBanner);
+
+    grid.appendChild(reg);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// FINAL FOUR CARDS
+// ═══════════════════════════════════════════════════
+function attachFinalFourHandlers() {
+  // FF1: Duke vs Arizona
+  document.getElementById('ff1Card').addEventListener('click', () => {
+    openModal(FINAL_FOUR[0], 'Final Four', 'National Semifinal');
+  });
+  // FF2: Michigan vs Houston
+  document.getElementById('ff2Card').addEventListener('click', () => {
+    openModal(FINAL_FOUR[1], 'Final Four', 'National Semifinal');
+  });
+  // NCG
+  document.getElementById('ncgCard').addEventListener('click', () => {
+    openModal(CHAMPIONSHIP, 'National Championship', 'National Championship');
+  });
+  // Champ banner
+  document.getElementById('champCard').addEventListener('click', () => {
+    openModal(CHAMPIONSHIP, 'National Championship', 'National Championship');
+  });
+}
+
+// Fix FF1 card — Duke wins, show correctly
+function fixFF1Card() {
+  const card = document.getElementById('ff1Card');
+  // Duke is t1, Arizona is t2, Duke wins
+  card.querySelector('.team-row:first-child').classList.add('winner');
+  card.querySelector('.team-row:first-child .team-name').insertAdjacentHTML('afterend','<span class="win-dot"></span>');
+  card.querySelector('.team-row:last-child').classList.remove('winner');
+  // remove stray win-dot if any
+  const dots = card.querySelectorAll('.team-row:last-child .win-dot');
+  dots.forEach(d=>d.remove());
+}
+
+// ═══════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════
+const overlay = document.getElementById('modalOverlay');
+const modal   = document.getElementById('modal');
+
+function openModal(game, region, roundName) {
+  const isChamp = roundName === 'National Championship';
+  const isFF    = roundName === 'National Semifinal';
+  const isUpset = game.upset;
+  const winnerSeed = game.winner === game.t1 ? game.t1s : game.t2s;
+  const loserSeed  = game.winner === game.t1 ? game.t2s : game.t1s;
+  const loser      = game.winner === game.t1 ? game.t2 : game.t1;
+
+  document.getElementById('mRound').textContent =
+    (isChamp ? '🏆 ' : isFF ? '🏟 ' : '') + roundName + ' · ' + region;
+  document.getElementById('mTitle').textContent =
+    `(${game.t1s}) ${game.t1} vs (${game.t2s}) ${game.t2}`;
+
+  const body = document.getElementById('modalBody');
+  const t1Win = game.winner === game.t1;
+
+  let html = '';
+
+  if (isChamp) {
+    html += `<div class="champ-modal-banner">🏆 2026 National Championship · Indianapolis · Duke wins their 6th title</div>`;
+  }
+  if (isUpset) {
+    html += `<div class="upset-banner">🔴 UPSET PICK — ${game.winner} (${winnerSeed}-seed) over ${loser} (${loserSeed}-seed)</div>`;
+  }
+
+  // Teams
+  html += `<div class="modal-teams">
+    <div class="modal-team ${t1Win ? (isUpset && game.winner===game.t1 ? 'is-upset-winner':'is-winner') : ''}">
+      <div class="modal-seed">Seed #${game.t1s}</div>
+      <div class="modal-tname">${game.t1}</div>
+      ${t1Win ? `<div class="modal-winner-badge">${isUpset?'🔴 UPSET WIN':'✓ WINNER'}</div>` : ''}
+    </div>
+    <div class="modal-vs">VS</div>
+    <div class="modal-team ${!t1Win ? (isUpset && game.winner===game.t2 ? 'is-upset-winner':'is-winner') : ''}">
+      <div class="modal-seed">Seed #${game.t2s}</div>
+      <div class="modal-tname">${game.t2}</div>
+      ${!t1Win ? `<div class="modal-winner-badge">${isUpset?'🔴 UPSET WIN':'✓ WINNER'}</div>` : ''}
+    </div>
+  </div>`;
+
+  // Stats
+  html += `<div class="modal-stats">
+    <div class="stat-card"><div class="stat-label">KenPom</div><div class="stat-value">${game.kenpom}</div></div>
+    <div class="stat-card"><div class="stat-label">ESPN BPI</div><div class="stat-value">${game.bpi}</div></div>
+    <div class="stat-card"><div class="stat-label">Vegas Odds</div><div class="stat-value">${game.odds}</div></div>
+    <div class="stat-card"><div class="stat-label">Spread</div><div class="stat-value">${game.spread}</div></div>
+  </div>`;
+
+  // Factors
+  html += `<div class="modal-section-title">Key Factors</div><ul class="factors-list">`;
+  game.factors.forEach(f => { html += `<li>${f}</li>`; });
+  html += `</ul>`;
+
+  // Analysis
+  html += `<div class="modal-section-title">Analysis</div>
+    <div class="modal-analysis">${game.analysis}</div>`;
+
+  body.innerHTML = html;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+renderRegions();
+attachFinalFourHandlers();
+// Fix the FF1 card HTML (Duke wins, not Arizona)
+(function fixFF1() {
+  const card = document.getElementById('ff1Card');
+  const rows = card.querySelectorAll('.team-row');
+  // rows[0] = Duke (winner), rows[1] = Arizona
+  rows[0].classList.add('winner');
+  if (!rows[0].querySelector('.win-dot')) {
+    rows[0].insertAdjacentHTML('beforeend','<span class="win-dot"></span>');
+  }
+  rows[1].classList.remove('winner');
+  const extraDot = rows[1].querySelector('.win-dot');
+  if (extraDot) extraDot.remove();
+})();
+</script>
+</body>
+</html>
